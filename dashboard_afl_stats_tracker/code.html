@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AFL 2026 Executive Dashboard</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="../css/executive-dashboard.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">AFL 2026</p>
+          <h1>Executive Dashboard</h1>
+        </div>
+        <div class="meta-pill" id="updatedAt">Cargando datos</div>
+      </header>
+
+      <nav class="tabs" aria-label="Secciones principales">
+        <button class="tab is-active" data-tab="classification" type="button">Clasificación</button>
+        <button class="tab" data-tab="rounds" type="button">Jornadas</button>
+        <button class="tab" data-tab="teams" type="button">Equipos</button>
+        <button class="tab" data-tab="players" type="button">Jugadores</button>
+      </nav>
+
+      <main>
+        <section class="panel is-active" id="classification" aria-labelledby="classification-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Home</p>
+              <h2 id="classification-title">Clasificación</h2>
+            </div>
+            <p class="section-note">Vista de alto nivel: puntos, forma y porcentaje.</p>
+          </div>
+          <div class="kpi-grid" id="classificationKpis"></div>
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Tabla AFL</h3>
+              <span class="status-dot status-green"></span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Equipo</th>
+                    <th>PJ</th>
+                    <th>W</th>
+                    <th>L</th>
+                    <th>Pts</th>
+                    <th>%</th>
+                    <th>Estado</th>
+                  </tr>
+                </thead>
+                <tbody id="ladderRows"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="rounds" aria-labelledby="rounds-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Fixtures</p>
+              <h2 id="rounds-title">Última y próxima jornada</h2>
+            </div>
+            <p class="section-note">Resultados recientes y calendario inmediato.</p>
+          </div>
+          <div class="split-grid">
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Última jornada</h3>
+                <span class="badge">Round 10</span>
+              </div>
+              <div class="match-list" id="lastRound"></div>
+            </div>
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Próxima jornada</h3>
+                <span class="badge badge-blue">Round 11</span>
+              </div>
+              <div class="match-list" id="nextRound"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" id="teams" aria-labelledby="teams-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Squads</p>
+              <h2 id="teams-title">Equipos</h2>
+            </div>
+            <p class="section-note">Pincha un equipo para ver jugadores y score 0-100.</p>
+          </div>
+          <div class="team-layout">
+            <div class="team-grid" id="teamCards"></div>
+            <aside class="card sticky-card">
+              <div class="card-title-row">
+                <h3 id="selectedTeamTitle">Jugadores</h3>
+                <span class="badge" id="selectedTeamCount">0</span>
+              </div>
+              <div class="compact-list" id="teamPlayers"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="panel" id="players" aria-labelledby="players-title">
+          <div class="section-head">
+            <div>
+              <p class="eyebrow">Player Analytics</p>
+              <h2 id="players-title">Jugadores</h2>
+            </div>
+            <label class="search-box">
+              <span>Buscar jugador</span>
+              <input id="playerSearch" type="search" placeholder="Ej. Max Gawn, Daicos, Sydney" />
+            </label>
+          </div>
+          <div class="category-tabs" id="categoryTabs"></div>
+          <div class="players-grid">
+            <div class="card">
+              <div class="card-title-row">
+                <h3 id="categoryTitle">Top 10 por score</h3>
+                <span class="badge badge-blue">Top 10</span>
+              </div>
+              <div class="compact-list" id="categoryList"></div>
+            </div>
+            <div class="card">
+              <div class="card-title-row">
+                <h3>Resultados de búsqueda</h3>
+                <span class="badge" id="searchCount">0</span>
+              </div>
+              <div class="compact-list" id="searchResults"></div>
+            </div>
+          </div>
+          <div class="card historical-card">
+            <div class="card-title-row">
+              <div>
+                <h3>Top 20 histórico por promedio</h3>
+                <p class="section-note" id="historicalRange">Calculado con temporadas históricas disponibles.</p>
+              </div>
+              <span class="badge badge-blue">Histórico</span>
+            </div>
+            <div class="compact-list historical-list" id="historicalTop"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="player-drawer" id="playerDrawer" aria-hidden="true">
+      <div class="drawer-backdrop" data-close-player></div>
+      <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+        <button class="drawer-close" data-close-player type="button" aria-label="Cerrar">×</button>
+        <p class="eyebrow" id="drawerTeam">Jugador</p>
+        <h2 id="drawerTitle">Score histórico</h2>
+        <div class="drawer-score-row">
+          <div>
+            <p class="kpi-label">Score actual</p>
+            <div class="kpi-value" id="drawerScore">0</div>
+          </div>
+          <div class="history-summary" id="drawerSummary"></div>
+        </div>
+        <div class="season-list" id="drawerSeasons"></div>
+      </aside>
+    </div>
+
+    <script src="../js/executive-dashboard.js" defer></script>
+  </body>
+</html>
